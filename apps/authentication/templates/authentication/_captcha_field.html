@@ -1,0 +1,26 @@
+{% load i18n %}
+{% spaceless %}
+    <div class="captcha-row">
+        <div class="captcha-input">
+            {% if audio %}
+                <a title="{% trans "Play CAPTCHA as audio file" %}" href="{{ audio }}"></a>
+            {% endif %}
+            {% include "django/forms/widgets/multiwidget.html" %}
+        </div>
+        <img src="{{ image }}" alt="captcha" class="captcha" />
+    </div>
+    <script>
+        function refresh_captcha() {
+            $.getJSON("{% url "captcha-refresh" %}",
+                function (result) {
+                    $('.captcha').attr('src', result['image_url']);
+                    $('#id_captcha_0').val(result['key'])
+                })
+        }
+        $(document).ready(function () {
+            $('.captcha').click(refresh_captcha)
+            $('#id_captcha_1').addClass('form-control')
+        })
+    </script>
+
+{% endspaceless %}

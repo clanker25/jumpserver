@@ -1,0 +1,76 @@
+{% extends '_base_only_content.html' %}
+{% load i18n static %}
+
+{% block html_title %}{% trans 'Login redirection' %} · {{ INTERFACE.login_title }}{% endblock %}
+
+{% block custom_head_css_js %}
+    <style>
+        .redirect-confirm .redirect-icon {
+            display: block;
+            margin: 0 auto 14px;
+            color: var(--primary-color);
+        }
+
+        .redirect-confirm .target-url {
+            margin-top: 10px;
+            color: var(--auth-link);
+            overflow-wrap: anywhere;
+            user-select: text;
+        }
+    </style>
+{% endblock %}
+
+{% block card_class %} auth-status-card redirect-confirm{% endblock %}
+{% block title %}
+    <svg class="redirect-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M14 3h7v7m0-7L11 13M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    {% if target_url|slice:":7" == "jms2://" %}
+        {% trans 'Login redirection' %}
+    {% else %}
+        {% trans 'You are about to be redirected to an external website.' %}
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <div class="auth-status-content">
+        {% trans 'Please confirm that you trust this link: ' %}
+        <div class="target-url" dir="ltr">{{ target_url }}</div>
+    </div>
+    <div class="auth-status-actions">
+        <button type="button" onclick="handleRedirect()" class="btn btn-primary">{% trans 'Confirm' %}</button>
+        <a id="backBtn" href="/" class="btn auth-status-link">{% trans 'Back' %}</a>
+    </div>
+    {% include '_auth_status_actions_js.html' %}
+
+    {% if target_url|slice:":7" == "jms2://" %}
+        {% trans 'Opening the client' as client_title %}
+        {% trans 'Returning to the home page in {seconds}s' as countdown_text %}
+        {% trans 'Back' as back_label %}
+        <template id="client-countdown">
+            {% include '_auth_countdown.html' with heading=client_title interval=30 redirect_url="/" confirm_button=back_label retry_client=True %}
+        </template>
+        <script src="{% static 'js/login-success.js' %}?v=2"></script>
+    {% endif %}
+
+    <script>
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+            window.location.replace('/');
+        }
+
+        const targetUrl = '{{ target_url|escapejs }}';
+
+        function handleRedirect() {
+            const template = document.getElementById('client-countdown');
+            if (template) {
+                const card = template.closest('.auth-page-card');
+                card.replaceChildren(template.content);
+                startAuthCountdown(card);
+                card.querySelector('h2').focus();
+            }
+            window.location.href = targetUrl;
+        }
+    </script>
+{% endblock %}
+

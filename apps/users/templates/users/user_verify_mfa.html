@@ -1,0 +1,16 @@
+{% extends 'users/_base_otp.html' %}
+{% load static i18n %}
+
+{% block html_title %}{% trans 'Unbind MFA' %}{% endblock %}
+{% block small_title %}{% trans 'Unbind MFA' %}{% endblock %}
+
+{% block form_feedback %}
+    {% trans 'MFA unbound successfully' as success_message %}
+    {% include 'users/_login_redirect.html' with interval=5 %}
+{% endblock %}
+
+{% block content %}
+    <p>{% trans 'The account protection has been opened, please complete the following operations according to the prompts' %}</p>
+    <img src="{% static 'img/otp_auth.png' %}" alt="" width="72" height="117">
+    <p>{% trans 'Open MFA Authenticator and enter the 6-bit dynamic code' %}</p>
+{% endblock %}

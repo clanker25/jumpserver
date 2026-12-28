@@ -1,0 +1,50 @@
+{% extends '_base_only_content.html' %}
+{% load i18n static %}
+
+{% block html_title %}{{ title }}{% endblock %}
+{% block card_class %}{% if not auto_redirect %} auth-status-card{% endif %}{% endblock %}
+{% block title %}{% if not auto_redirect %}{{ title }}{% endif %}{% endblock %}
+
+{% block content %}
+    {% if auto_redirect %}
+        {% trans 'Redirecting in {seconds}s' as countdown_text %}
+        {% trans 'Continue now' as continue_label %}
+        {% block countdown %}
+            {% if has_cancel and message and not error %}
+                {% include '_auth_countdown.html' with heading=message confirm_button=confirm_button|default:continue_label %}
+            {% else %}
+                {% include '_auth_countdown.html' with heading=title detail=error|default:message failed=error confirm_button=confirm_button|default:continue_label %}
+            {% endif %}
+        {% endblock %}
+    {% else %}
+        <div class="auth-status-content" id="messages">
+            {% if error %}
+                {{ error }}
+            {% else %}
+                {{ message|safe }}
+            {% endif %}
+        </div>
+        <div class="auth-status-actions">
+            <a href="{{ redirect_url }}" class="btn btn-primary">
+                {% if confirm_button %}
+                    {{ confirm_button }}
+                {% else %}
+                    {% trans 'Confirm' %}
+                {% endif %}
+            </a>
+            {% if has_cancel %}
+                <a href="{{ cancel_url }}" class="btn auth-status-link">{% trans 'Cancel' %}</a>
+            {% endif %}
+        </div>
+        {% include '_auth_status_actions_js.html' %}
+    {% endif %}
+{% endblock %}
+
+{% block custom_foot_js %}
+    {% if auto_redirect %}
+        <script src="{% static 'js/login-success.js' %}?v=2"></script>
+        <script>
+            startAuthCountdown(document.querySelector('.auth-countdown'));
+        </script>
+    {% endif %}
+{% endblock %}

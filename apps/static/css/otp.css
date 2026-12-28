@@ -1,0 +1,311 @@
+/*公共样式*/
+*{
+	margin:0;
+	padding: 0;
+	outline: none;
+}
+a{
+	text-decoration: none;
+	color:black
+}
+li{
+	list-style:none;
+}
+button{
+	outline: none;
+}
+
+/* OTP and MFA share the header and footer with the resource download page. */
+body.otp-page {
+    justify-items: center;
+    color: var(--auth-text);
+}
+
+.otp-page > .wrapper {
+    width: calc(100% - 32px);
+    max-width: var(--auth-card-width);
+    padding: 24px 0;
+    overflow-wrap: anywhere;
+}
+
+.otp-card,
+body.otp-page .mfa-setting-card {
+    padding: clamp(16px, 6vw, 32px) var(--auth-card-padding);
+    background: var(--auth-surface);
+    border: 0;
+    border-radius: var(--auth-card-radius);
+    box-shadow: var(--auth-shadow);
+}
+
+.otp-page h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.otp-card {
+    text-align: center;
+}
+
+.otp-card > * + * {
+    margin-top: var(--login-form-gap);
+}
+
+.otp-card form .btn-transparent {
+    margin-top: var(--login-submit-gap);
+}
+
+.otp-page .otp-card p {
+    margin-bottom: 0;
+    color: var(--auth-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.otp-card .text-danger {
+    margin-top: 6px;
+    text-align: left;
+}
+
+.otp-downloads {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 12px;
+}
+
+.otp-downloads figure {
+    min-width: 0;
+}
+
+.otp-downloads figcaption {
+    margin-top: 6px;
+}
+
+.otp-card .otp-qr-box,
+.otp-card #qr_code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+    vertical-align: top;
+}
+
+.otp-card img,
+.otp-card canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.otp-page .otp-card #qr_code {
+    margin-bottom: 0;
+}
+
+.otp-secret {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.otp-key {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    padding-left: 8px;
+    border-radius: var(--login-control-radius);
+    background: var(--auth-surface-subtle);
+}
+
+.otp-key kbd {
+    padding: 0;
+    background: transparent;
+    color: var(--auth-text);
+    box-shadow: none;
+    font-size: 13px;
+}
+
+.otp-copy {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--auth-text-secondary);
+}
+
+.otp-copy:is(:hover, :focus-visible, .is-copied) {
+    color: var(--primary-color);
+}
+
+.otp-copy:focus-visible {
+    outline: 2px solid currentColor;
+}
+
+.otp-copy .check-icon,
+.otp-copy.is-copied .copy-icon {
+    opacity: 0;
+    transform: scale(.6);
+}
+
+.otp-copy.is-copied .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .otp-copy svg > * {
+        transform-origin: center;
+        transition: opacity .16s ease, transform .16s ease;
+    }
+}
+
+#otp-copy-status:not(:empty, .sr-only) {
+    flex-basis: 100%;
+    color: var(--auth-text-secondary);
+}
+
+/* MFA settings */
+.mfa-setting-card .alert {
+    margin: 16px 0 0;
+}
+
+.mfa-switch-row,
+.mfa-setting-card .section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mfa-setting-card > h2 {
+    margin-bottom: var(--login-form-gap);
+    font-size: 20px;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.mfa-switch-row label,
+.mfa-setting-card strong {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--auth-text);
+}
+
+.mfa-switch {
+    position: relative;
+    flex: none;
+}
+
+.mfa-switch-control {
+    display: block;
+    width: 34px;
+    height: 18px;
+    padding: 2px;
+    border-radius: 12px;
+    background: var(--auth-border-strong);
+    cursor: pointer;
+}
+
+.mfa-switch-control::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+}
+
+.mfa-switch input:checked + label {
+    background: var(--primary-color);
+}
+
+.mfa-switch input:checked + label::before {
+    transform: translateX(16px);
+}
+
+.mfa-switch input:disabled + label {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.mfa-switch input:focus-visible + label {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.mfa-setting-card .section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--auth-border);
+}
+
+.mfa-setting-card .method-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    font-size: 12px;
+}
+
+.mfa-setting-card .description,
+.mfa-setting-card .help-inline {
+    margin-top: 4px;
+    color: var(--auth-text-secondary);
+    font-size: 13px;
+    text-align: left;
+}
+
+.mfa-setting-card .status-set {
+    color: color-mix(in srgb, var(--primary-color) 68%, var(--auth-text));
+}
+
+.mfa-setting-card .status-warning {
+    color: var(--auth-text-secondary);
+}
+
+.mfa-setting-card .btn {
+    flex: none;
+    min-width: 56px;
+    max-width: 45%;
+    padding: 4px 12px;
+    line-height: 18px;
+    font-size: 12px;
+    color: var(--auth-text);
+    background: transparent;
+    border: 1px solid var(--auth-border-strong);
+    border-radius: var(--login-control-radius);
+    white-space: normal;
+}
+
+.mfa-setting-card .mfa-reset:enabled:hover {
+    background: var(--auth-surface-hover);
+}
+
+.mfa-setting-card .mfa-enable {
+    color: color-mix(in srgb, var(--primary-color) 68%, var(--auth-text));
+    background: color-mix(in srgb, var(--primary-color) 8%, var(--auth-surface));
+    border-color: color-mix(in srgb, var(--primary-color) 45%, var(--auth-border));
+}
+
+.mfa-setting-card .mfa-enable:hover {
+    background: color-mix(in srgb, var(--primary-color) 16%, var(--auth-surface));
+    border-color: var(--primary-color);
+}
+
+@media (max-height: 750px) {
+    .otp-page > .wrapper {
+        padding-block: 10px;
+    }
+
+    .otp-card {
+        padding-block: 20px;
+    }
+}

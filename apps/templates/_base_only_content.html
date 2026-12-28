@@ -1,0 +1,34 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+{% get_current_language as page_language %}
+<html lang="{{ page_language }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{{ INTERFACE.favicon }}" type="image/x-icon">
+    <title>{% block html_title %}{% endblock %}</title>
+
+    {% include '_head_css_js.html' %}
+    <link href="{% static "css/jumpserver.css" %}" rel="stylesheet">
+    <script src="{% static "js/jumpserver.js" %}?v=14"></script>
+    <link href="{% static 'css/login-style.css' %}?v=8" rel="stylesheet">
+    {% block custom_head_css_js %} {% endblock %}
+</head>
+
+<body class="gray-bg auth-page-layout">
+{% block theme_switcher %}
+    {% include '_auth_header_with_theme_switcher.html' %}
+{% endblock %}
+<main class="passwordBox auth-page-shell">
+    <div class="ibox-content auth-page-card{% block card_class %}{% endblock %}">
+        <h2>{% block title %}{% endblock %}</h2>
+        {% block content %}{% endblock %}
+    </div>
+</main>
+{% include '_auth_footer.html' %}
+{% include '_foot_js.html' with jumpserver_js_loaded=True %}
+{% block custom_foot_js %} {% endblock %}
+</body>
+</html>

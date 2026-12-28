@@ -1,0 +1,9 @@
+- hosts: windows
+  gather_facts: no
+  vars:
+    ansible_timeout: 30
+  tasks:
+    - name: Windows ping
+      ansible.builtin.win_ping:
+      vars:
+        ansible_ssh_args: -o ControlMaster=no -o ControlPath=none
